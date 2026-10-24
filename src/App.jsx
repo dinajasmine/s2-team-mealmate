@@ -1,6 +1,5 @@
 
-import { useState } from 'react'
-import vendors from './data/vendors.js'
+import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import VendorCard from './components/VendorCard.jsx'
 import MenuList from './components/MenuList.jsx'
@@ -14,19 +13,70 @@ const DIETARY_TAGS = [
 ]
 
 function App() {
-  const [selectedVendorId, setSelectedVendorId] = useState(vendors[0].id)
+  // B2: State for fetched vendor data
+  const [vendors, setVendors] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [reloadKey, setReloadKey] = useState(0)
+
+  // Existing app state
+  const [selectedVendorId, setSelectedVendorId] = useState(null)
   const [cart, setCart] = useState([])
   const [view, setView] = useState('menu')
   const [lastOrder, setLastOrder] = useState(null)
 
-  // B6: Store the selected dietary tags
+  // B6: Selected filter tags
   const [selectedTags, setSelectedTags] = useState([])
 
+  // B2: Fetch vendors.json
+  useEffect(() => {
+    const controller = new AbortController()
+
+    setLoading(true)
+    setError(null)
+
+    fetch('/api/vendors.json', {
+      signal: controller.signal
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`)
+        }
+
+        return res.json()
+      })
+      .then((data) => {
+        if (!Array.isArray(data)) {
+          throw new Error('Vendor data must be a JSON array')
+        }
+
+        setVendors(data)
+
+        // Keep the current selection, or select the first vendor
+        setSelectedVendorId(
+          (current) => current ?? data[0]?.id ?? null
+        )
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') {
+          setError(err.message)
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false)
+        }
+      })
+
+    return () => controller.abort()
+  }, [reloadKey])
+
+  // Find the selected vendor
   const selectedVendor = vendors.find(
-    (v) => v.id === selectedVendorId
+    (vendor) => vendor.id === selectedVendorId
   )
 
-  // B6: Filter menu items by every selected dietary tag
+  // B6: Show items that contain EVERY selected tag
   const filteredMenu = selectedVendor
     ? selectedVendor.menu.filter((item) =>
         selectedTags.every((tag) =>
@@ -35,7 +85,7 @@ function App() {
       )
     : []
 
-  // B6: Handle checkbox changes
+  // B6: Add or remove a selected tag
   function handleTagChange(tag) {
     setSelectedTags((prevTags) =>
       prevTags.includes(tag)
@@ -44,7 +94,7 @@ function App() {
     )
   }
 
-  // Add an item or increase its quantity
+  // B3: Add an item or increase its quantity
   function handleAddToCart(item) {
     setCart((prevCart) => {
       const existingItem = prevCart.find(
@@ -63,7 +113,7 @@ function App() {
     })
   }
 
-  // Increase or decrease quantity
+  // B3: Increase or decrease quantity
   function handleChangeQty(itemId, delta) {
     setCart((prevCart) =>
       prevCart
@@ -76,26 +126,26 @@ function App() {
     )
   }
 
-  // Remove an item completely
+  // B3: Remove an item
   function handleRemove(itemId) {
     setCart((prevCart) =>
       prevCart.filter((line) => line.item.id !== itemId)
     )
   }
 
-  // Calculate total quantity in the cart
+  // B3: Total number of items in the cart
   const cartCount = cart.reduce(
-    (total, line) => total + line.qty,
+    (sum, line) => sum + line.qty,
     0
   )
 
-  // Calculate total price in the cart
+  // B3: Total cart price
   const cartTotal = cart.reduce(
-    (total, line) => total + line.item.price * line.qty,
+    (sum, line) => sum + line.item.price * line.qty,
     0
   )
 
-  // Place an order and save the order total
+  // B5: Place an order and save its total
   function handlePlaceOrder(details = {}) {
     if (cart.length === 0) return
 
@@ -111,7 +161,30 @@ function App() {
 
   let content
 
-  if (view === 'cart') {
+  // Show loading while fetching the JSON
+  if (loading) {
+    content = (
+      <main className="container">
+        <h2 className="section-title">Loading menus...</h2>
+      </main>
+    )
+  } else if (error) {
+    // Show the error and let the user retry
+    content = (
+      <main className="container">
+        <h2 className="section-title">Unable to load menus</h2>
+        <p>Error: {error}</p>
+
+        <button
+          type="button"
+          onClick={() => setReloadKey((key) => key + 1)}
+        >
+          Try Again
+        </button>
+      </main>
+    )
+  } else if (view === 'cart') {
+    // Cart view
     content = (
       <main className="container">
         <h2 className="section-title">Your Cart</h2>
@@ -170,7 +243,7 @@ function App() {
 
             <button
               type="button"
-              onClick={handlePlaceOrder}
+              onClick={() => handlePlaceOrder()}
             >
               Place Order
             </button>
@@ -179,6 +252,7 @@ function App() {
       </main>
     )
   } else if (view === 'done') {
+    // Order-placed view
     content = (
       <main className="container">
         <h2 className="section-title">Order placed!</h2>
@@ -196,6 +270,7 @@ function App() {
       </main>
     )
   } else {
+    // Menu view
     content = (
       <main className="container">
         <section>
@@ -235,7 +310,6 @@ function App() {
                       checked={selectedTags.includes(tag)}
                       onChange={() => handleTagChange(tag)}
                     />
-
                     {' '}{tag}
                   </label>
                 ))}
