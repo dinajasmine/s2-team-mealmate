@@ -6,10 +6,20 @@ const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman'
 // A plain function: values in, errors object out. Empty object = valid.
 function validate(values) {
   const errors = {}
-  if (values.name.trim().length < 3) errors.name = 'Enter your name (at least 3 
-characters).'
+  if (values.name.trim().length < 3) {
+    errors.name = 'Enter your name (at least 3 characters).'
+  }
+
   // TODO: mahallah must be chosen
+  if (!values.mahallah) {
+    errors.mahallah = 'Please select your mahallah.'
+  }
+
   // TODO: pickupTime must be between '07:00' and '22:00' (strings compare fine)
+  if (!values.pickupTime || values.pickupTime < '07:00' || values.pickupTime > '22:00') {
+        errors.pickupTime = 'Choose a time between 07:00 and 22:00.'
+    }
+
   return errors
 }
  
@@ -23,11 +33,17 @@ function CheckoutForm({ onPlaceOrder }) {
     setValues((prev) => ({ ...prev, [name]: value }))
   }
  
+  // Handle form submission
   function handleSubmit(event) {
     event.preventDefault()             // stop the page reloading
     const found = validate(values)
     setErrors(found)
+
     // TODO: if found has no keys, call onPlaceOrder(values)
+    if (Object.keys(found).length === 0) {
+        onPlaceOrder(values)
+    }
+
   }
  
   return (
@@ -39,14 +55,18 @@ function CheckoutForm({ onPlaceOrder }) {
       {errors.name && <p className="field-error">{errors.name}</p>}
  
       <label htmlFor="mahallah">Mahallah</label>
-      <select id="mahallah" name="mahallah" value={values.mahallah} 
-onChange={handleChange}>
+      <select id="mahallah" name="mahallah" value={values.mahallah} onChange={handleChange}>
         <option value="">Select…</option>
         {MAHALLAHS.map((m) => <option key={m} value={m}>{m}</option>)}
       </select>
-      {/* TODO: show errors.mahallah */}
- 
-      {/* TODO: label + <input type="time" name="pickupTime" ...> + its error */}
+      
+      {errors.mahallah && (     // TODO: show errors.mahallah then add pickup time input and its error message
+        <p className="field-error">{errors.mahallah}</p>
+      )}
+
+      <label htmlFor="pickupTime">Pickup Time</label>  
+      <input id="pickupTime" type="time" name="pickupTime" value={values.pickupTime} onChange={handleChange} />
+        {errors.pickupTime && (<p className="field-error">{errors.pickupTime}</p>)}
  
       <button type="submit" className="btn">Place order</button>
     </form>
