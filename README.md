@@ -1,16 +1,57 @@
-# React + Vite
+# CampusEats
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**BICS 3301 – Cross-Platform Software Development**  
+**Section:** 2  
+**Name:** Tengku Ardini Nadhirah binti Tengku Azmir  
+**Matric No.:** 2410946
 
-Currently, two official plugins are available:
+## About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+CampusEats is a React-based mahallah cafeteria pre-order application developed as part of the BICS 3301 coursework. It allows students to browse vendors, view menu items, add items to their cart, complete checkout and view their orders.
 
-## React Compiler
+## My Shop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Shop Name:** Kafe Mahallah Maryam  
+**Location:** Mahallah Maryam, Central Facility  
+**Operating Hours:** 7:00 AM – 10:00 PM
 
-## Expanding the ESLint configuration
+Kafe Mahallah Maryam is my own shop, created for the CampusEats project. Its menu consists of 11 items across four categories:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Rice
+- Drinks
+- Noodles
+- Bread
+
+All shop names, menu items, descriptions and prices used in my vendor data were created by me.
+
+## Other Vendors
+
+The other sample vendors, Kafe Mahallah Aminah and Kafe Mahallah Halimah, and their menu data were also created by me. No classmates' shop data was copied.
+
+## Personal Feature
+
+**Dietary/Menu-Tag Filtering**
+
+Users can filter menu items based on tags such as Heavy Food, Light Food, Beverage, Refreshing, Rice, Noodles and Bread. The selected tags are managed using React Router's `useSearchParams()`.
+
+## Technologies Used
+
+- React
+- Vite
+- JavaScript
+- React Router DOM
+- CSS
+- Browser Local Storage
+
+## How to Run
+
+1. Clone the repository.
+2. Install the dependencies:
+
+   `npm install`
+
+3. Start the development server:
+
+   `npm run dev`
+
+4. Open the local URL displayed in the terminal.

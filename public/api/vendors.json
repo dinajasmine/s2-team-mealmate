@@ -53,12 +53,12 @@
         },
         { 
             "id": "2410946-mar-6", 
-            "name": "Mee Goreng", 
+            "name": "Bihun Goreng", 
             "description": "Quick-style fried noodles", 
             "price": 2.5, 
             "category": "Noodles", 
             "available": true,
-            "tags": ["Light Food", "Noodles"]
+            "tags": ["Heavy Food", "Noodles"]
         },
         { 
             "id": "2410946-mar-7", 
