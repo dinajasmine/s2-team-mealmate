@@ -18,8 +18,3 @@
 - What I kept, changed or rejected, and why: I kept the explanations that helped me understand how useEffect, useState, and array methods work in my application.
 - One thing the AI got wrong and how I fixed it: The initial explanation did not clearly distinguish menu tags from dietary tags, so I checked my code and corrected my understanding.
 
-## Week 4
-- Tool(s): ChatGPT
-- What I asked for: Help troubleshooting React Router errors in my CampusEats project, including a Vite error saying it could not resolve `react-router` and a blank page after setting up the routes.
-- What I kept, changed or rejected, and why: I followed the troubleshooting steps to check the installed React Router packages, correct the import statements, and restart the Vite development server using `npm run dev -- --force`.
-- One thing the AI got wrong and how I fixed it: The initial instructions were inconsistent about using `react-router` and `react-router-dom`. I checked the installed packages and referred to my lecturer's lab instructions to use the correct imports. 
