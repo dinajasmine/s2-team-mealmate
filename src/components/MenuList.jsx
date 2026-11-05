@@ -1,5 +1,4 @@
-
-import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import MenuItemCard from './MenuItemCard.jsx'
 
 const DIETARY_TAGS = [
@@ -9,21 +8,35 @@ const DIETARY_TAGS = [
   'Refreshing',
   'Rice',
   'Noodles',
-  'Bread',
+  'Bread'
 ]
 
-function MenuList({ items, onAdd }) {
-  const [selectedTags, setSelectedTags] = useState([])
+function MenuList({ items }) {
 
-  // Adds tag when checked and removes it when unchechked
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  // Get selected tags from the URL
+  const selectedTags = searchParams.getAll('tag')
+
+  // Add or remove selected tags
   function handleTagChange(tag) {
-    setSelectedTags((prev) =>
-      prev.includes(tag)
-        ? prev.filter((t) => t !== tag)
-        : [...prev, tag]
-    )
+    const updatedTags = selectedTags.includes(tag)
+      ? selectedTags.filter((t) => t !== tag)
+      : [...selectedTags, tag]
+
+    // Update the URL
+    setSearchParams((params) => {
+      params.delete('tag')
+
+      updatedTags.forEach((t) => {
+        params.append('tag', t)
+      })
+
+      return params
+    })
   }
 
+  // Show items containing every selected tag
   const filteredItems = items.filter((item) =>
     selectedTags.every((tag) => item.tags?.includes(tag))
   )
@@ -35,7 +48,7 @@ function MenuList({ items, onAdd }) {
   return (
     <div>
       <div className="dietary-filter">
-        <h3>Dietary Preferences</h3>
+        <h3>Food Preferences</h3>
 
         {DIETARY_TAGS.map((tag) => (
           <label key={tag}>
@@ -44,6 +57,7 @@ function MenuList({ items, onAdd }) {
               checked={selectedTags.includes(tag)}
               onChange={() => handleTagChange(tag)}
             />
+
             {tag}
           </label>
         ))}
@@ -63,7 +77,6 @@ function MenuList({ items, onAdd }) {
             <MenuItemCard
               key={item.id}
               item={item}
-              onAdd={onAdd}
             />
           ))}
         </div>

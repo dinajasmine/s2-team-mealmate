@@ -1,26 +1,36 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
-export function useLocalStorage(key, initialValue) {
+function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     try {
       const saved = localStorage.getItem(key)
-
-      return saved !== null
-        ? JSON.parse(saved)
-        : initialValue
-    } catch (error) {
-      console.error('Unable to read localStorage:', error)
+      return saved ? JSON.parse(saved) : initialValue
+    } catch {
       return initialValue
     }
   })
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(value))
-    } catch (error) {
-      console.error('Unable to save to localStorage:', error)
-    }
-  }, [key, value])
+  function updateValue(newValue) {
+    setValue((prev) => {
+      const updatedValue =
+        typeof newValue === 'function'
+          ? newValue(prev)
+          : newValue
 
-  return [value, setValue]
+      try {
+        localStorage.setItem(
+          key,
+          JSON.stringify(updatedValue)
+        )
+      } catch (error) {
+        console.error('Saving error:', error)
+      }
+
+      return updatedValue
+    })
+  }
+
+  return [value, updateValue]
 }
+
+export default useLocalStorage
