@@ -1,5 +1,7 @@
-import { useSearchParams } from 'react-router'
+import { useState } from 'react'
 import MenuItemCard from './MenuItemCard.jsx'
+import { useAuth } from '../hooks/useAuth.js'
+import useLocalStorage from '../hooks/useLocalStorage.js'
 
 const DIETARY_TAGS = [
   'Heavy Food',
@@ -12,31 +14,62 @@ const DIETARY_TAGS = [
 ]
 
 function MenuList({ items }) {
+  const { user } = useAuth()
 
-  const [searchParams, setSearchParams] = useSearchParams()
-
-  // Get selected tags from the URL
-  const selectedTags = searchParams.getAll('tag')
-
-  // Add or remove selected tags
-  function handleTagChange(tag) {
-    const updatedTags = selectedTags.includes(tag)
-      ? selectedTags.filter((t) => t !== tag)
-      : [...selectedTags, tag]
-
-    // Update the URL
-    setSearchParams((params) => {
-      params.delete('tag')
-
-      updatedTags.forEach((t) => {
-        params.append('tag', t)
-      })
-
-      return params
-    })
+  // Show the correct filter state for each user
+  if (user) {
+    return (
+      <UserMenuList
+        key={user.uid}
+        items={items}
+        user={user}
+      />
+    )
   }
 
-  // Show items containing every selected tag
+  return <GuestMenuList items={items} />
+}
+
+// Save dietary preferences for logged-in users
+function UserMenuList({ items, user }) {
+  const [selectedTags, setSelectedTags] = useLocalStorage(
+    'ce-diet-' + user.uid,
+    []
+  )
+
+  return (
+    <MenuListContent
+      items={items}
+      selectedTags={selectedTags}
+      setSelectedTags={setSelectedTags}
+    />
+  )
+}
+
+// Guests can filter, but their selections are not saved
+function GuestMenuList({ items }) {
+  const [selectedTags, setSelectedTags] = useState([])
+
+  return (
+    <MenuListContent
+      items={items}
+      selectedTags={selectedTags}
+      setSelectedTags={setSelectedTags}
+    />
+  )
+}
+
+// Shared dietary filter and menu display
+function MenuListContent({ items, selectedTags, setSelectedTags }) {
+
+  function handleTagChange(tag) {
+    setSelectedTags((previousTags) =>
+      previousTags.includes(tag)
+        ? previousTags.filter((t) => t !== tag)
+        : [...previousTags, tag]
+    )
+  }
+
   const filteredItems = items.filter((item) =>
     selectedTags.every((tag) => item.tags?.includes(tag))
   )
@@ -57,7 +90,6 @@ function MenuList({ items }) {
               checked={selectedTags.includes(tag)}
               onChange={() => handleTagChange(tag)}
             />
-
             {tag}
           </label>
         ))}
@@ -74,10 +106,7 @@ function MenuList({ items }) {
       ) : (
         <div className="grid">
           {filteredItems.map((item) => (
-            <MenuItemCard
-              key={item.id}
-              item={item}
-            />
+            <MenuItemCard key={item.id} item={item} />
           ))}
         </div>
       )}
