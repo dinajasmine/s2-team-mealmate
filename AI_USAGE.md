@@ -23,3 +23,9 @@
 - What I asked for: Help troubleshooting React Router errors in my CampusEats project, including a Vite error saying it could not resolve `react-router` and a blank page after setting up the routes.
 - What I kept, changed or rejected, and why: I followed the troubleshooting steps to check the installed React Router packages, correct the import statements, and restart the Vite development server using `npm run dev -- --force`.
 - One thing the AI got wrong and how I fixed it: The initial instructions were inconsistent about using `react-router` and `react-router-dom`. I checked the installed packages and referred to my lecturer's lab instructions to use the correct imports.
+
+## Week 5
+- Tool(s): Gemini
+- What I asked for: Help troubleshooting a blank white page that appeared on my CampusEats website after completing the Firebase Authentication implementation.
+- What I kept, changed or rejected, and why: I followed the suggested troubleshooting steps to identify the cause of the blank page by checking my code, Firebase configuration and browser console.
+- One thing the AI got wrong and how I fixed it: The initial troubleshooting steps did not identify the actual error immediately, so I used the browser's DevTools Console to find the errors and continue debugging.
