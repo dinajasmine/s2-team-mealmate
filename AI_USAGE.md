@@ -29,3 +29,8 @@
 - What I asked for: Help troubleshooting a blank white page that appeared on my CampusEats website after completing the Firebase Authentication implementation.
 - What I kept, changed or rejected, and why: I followed the suggested troubleshooting steps to identify the cause of the blank page by checking my code, Firebase configuration and browser console.
 - One thing the AI got wrong and how I fixed it: The initial troubleshooting steps did not identify the actual error immediately, so I used the browser's DevTools Console to find the errors and continue debugging.
+
+## Week 6
+- Tool(s):- What I asked for:
+- What I kept, changed or rejected, and why:
+- One thing the AI got wrong and how I fixed it:

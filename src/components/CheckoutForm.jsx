@@ -1,6 +1,4 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router'
-import useCart from '../hooks/useCart.js'
+import { useState, useEffect } from 'react'
 
 const MAHALLAHS = [
   'Ali',
@@ -35,17 +33,22 @@ function validate(values) {
   return errors
 }
 
-function CheckoutForm() {
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {
   const [values, setValues] = useState({
-    name: '',
+    name: defaultName,
     mahallah: '',
     pickupTime: ''
   })
 
   const [errors, setErrors] = useState({})
 
-  const { placeOrder } = useCart()
-  const navigate = useNavigate()
+  // Update name when the user's display name becomes available
+  useEffect(() => {
+    setValues((prev) => ({
+      ...prev,
+      name: defaultName
+    }))
+  }, [defaultName])
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -63,8 +66,7 @@ function CheckoutForm() {
     setErrors(found)
 
     if (Object.keys(found).length === 0) {
-      placeOrder(values)
-      navigate('/orders')
+      onPlaceOrder(values)
     }
   }
 

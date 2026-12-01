@@ -1,7 +1,18 @@
-import useCart from '../hooks/useCart.js'
+import { useMyOrders } from '../hooks/useMyOrders.js'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
+import OrderStatus from '../components/OrderStatus.jsx'
+import OrderActions from '../components/OrderActions.jsx'
 
 function OrdersPage() {
-  const { orders } = useCart()
+  const { orders, loading, error } = useMyOrders()
+
+  if (loading) {
+    return <Loading />
+  }
+
+  if (error) {
+    return <ErrorMessage message={error} />
+  }
 
   if (orders.length === 0) {
     return (
@@ -18,25 +29,25 @@ function OrdersPage() {
 
       {orders.map((order) => (
         <div className="card" key={order.id}>
-          <h3>Order #{order.id}</h3>
+          <h3>{order.vendorName}</h3>
 
-          <p>Name: {order.name}</p>
+          <p>Pickup: {order.pickupTime}</p>
 
-          <p>Mahallah: {order.mahallah}</p>
+          <OrderStatus status={order.status} />
+          {order.status === 'Received' && <OrderActions order={order} />}
 
-          <p>Pickup Time: {order.pickupTime}</p>
+          <p>
+            {order.items
+              .map((i) => `${i.qty}× ${i.name}`)
+              .join(', ')}
+          </p>
 
-          <p>Date: {order.date}</p>
-
-          <h4>Items</h4>
-
-          <ul>
-            {order.items.map((line) => (
-              <li key={line.item.id}>
-                {line.item.name} × {line.qty}
-              </li>
-            ))}
-          </ul>
+          <p>
+            Placed:{' '}
+            {order.createdAt
+              ? order.createdAt.toDate().toLocaleString('en-MY')
+              : 'just now'}
+          </p>
 
           <p className="cart-total">
             Total: RM {order.total.toFixed(2)}

@@ -18,6 +18,7 @@ import OrdersPage from './pages/OrdersPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
+import SeedPage from './pages/SeedPage.jsx'
 
 
 // Get vendor data and share it with the pages
@@ -48,6 +49,9 @@ function App() {
                   <Route path="cart" element={<CartPage />} />
                   <Route path="orders" element={<OrdersPage />} />
                 </Route>
+
+                {/* Seed page */}
+                <Route path="seed" element={<SeedPage />} />
 
                 {/* Fallback page */}
                 <Route path="*" element={<NotFoundPage />} />
