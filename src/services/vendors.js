@@ -1,4 +1,4 @@
-import { collection, doc, onSnapshot, writeBatch } from 'firebase/firestore'
+import { collection, doc, onSnapshot, writeBatch, query, where, } from 'firebase/firestore'
 import { db } from '../firebase.js'
  
 // Listen to all vendors
@@ -22,11 +22,22 @@ export function subscribeToVendor(vendorId, onData, onError) {
  
 // Listens to a vendor's menu
 // Menus are a subcollection: vendors/{vendorId}/menu/{itemId}
-export function subscribeToMenu(vendorId, onData, onError) {
+export function subscribeToMenu(vendorId, selectedTags, onData, onError) {
+  const menuRef = collection(db, 'vendors', vendorId, 'menu')
+
+  // Only apply the filter when at least one tag is selected.
+  const menuQuery = selectedTags.length > 0
+    ? query(
+        menuRef,
+        where('tags', 'array-contains-any', selectedTags)
+      )
+    : menuRef
+
   // TODO 1: copy subscribeToVendors, but listen to collection(db, 'vendors', vendorId, 'menu')
   // Hint: map each doc to ({ id: d.id, vendorId, ...d.data() }) so the cart knows the vendor.
   return onSnapshot(
-    collection(db, 'vendors', vendorId, 'menu'),
+    // collection(db, 'vendors', vendorId, 'menu'),
+    menuQuery,
     (snapshot) => onData(snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data(), }))),
     onError,
   )

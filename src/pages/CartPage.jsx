@@ -64,6 +64,7 @@ function CartPage() {
         </p>
       )}
 
+      
       <CheckoutForm
         defaultName={user?.displayName ?? ''}
         onPlaceOrder={handlePlaceOrder}
