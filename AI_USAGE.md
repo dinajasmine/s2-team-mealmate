@@ -31,6 +31,7 @@
 - One thing the AI got wrong and how I fixed it: The initial troubleshooting steps did not identify the actual error immediately, so I used the browser's DevTools Console to find the errors and continue debugging.
 
 ## Week 6
-- Tool(s):- What I asked for:
-- What I kept, changed or rejected, and why:
-- One thing the AI got wrong and how I fixed it:
+- Tool(s): Gemini
+- What I asked for: Help implementing my dietary tag filtering feature using Firestore.
+- What I kept, changed or rejected, and why: Kept the suggested code but adjusted it to match my existing project structure.
+- One thing the AI got wrong and how I fixed it: he AI used the wrong parameter order in subscribeToMenu(), causing a Firebase error. I corrected the parameter order in vendors.js to match useVendor.js.
