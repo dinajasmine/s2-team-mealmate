@@ -1,48 +1,44 @@
-# CampusEats
-*BICS 3301 – Cross-Platform Software Development* 
-*Section:* 2  
-*Name:* Tengku Ardini Nadhirah binti Tengku Azmir  
-*Matric No.:* 2410946
+# s1-team-mealmate · Section 2 · Group 10
+CampusEats for IIUM: one app, every member's shop.
+Live: https://s1-team-mealmate.web.app 
 
-## About the Project
-CampusEats is a React-based mahallah cafeteria pre-order application developed as part of the BICS 3301 coursework. It allows students to browse vendors, view menu items, add items to their cart, complete checkout and view their orders.
+## Members
+| Matric  | Role       | Shop                 | Feature                  | Branch               | Folder                    |
+|---------|------------|----------------------|--------------------------|----------------------|---------------------------|
+| 2416464 | Setup lead | Kopi Dahlia          | Ratings                  | feature-ratings      | src/features/ratings      |
+| 2410946 | Member     | Kafe Mahallah Maryam | opening hours & sold out | feature-availability | src/features/availability |
 
-## My Shop
-*Shop Name:* Kafe Mahallah Maryam  
-*Location:* Mahallah Maryam, Central Facility  
-*Operating Hours:* 7:00 AM – 10:00 PM
+## Features
+| Feature                  | Problem it solves (who it helps) | Screen / route | Firestore data                | Offline strategy      |
+|--------------------------|----------------------------------|----------------|-------------------------------|-----------------------|
+| Opening hours & sold out | Students may visit or order from | /vendor        |vendors/{vendorId} (openHours, |Stale-While-Revalidate |
+|                          | stalls that are closed or have   | and            |isOpen), vendors/{vendorId}/   |                       |
+|                          | sold-out items                   | /shop/:id      |menu/{itemId} (available)      |                       |
+|--------------------------|----------------------------------|----------------|-------------------------------|-----------------------|
+|                          |                                  |                |                               |                       |
 
-Kafe Mahallah Maryam is my own shop, created for the CampusEats project. Its menu consists of 11 items across four categories:
-- Rice
-- Drinks
-- Noodles
-- Bread
+## Run it
+1. git clone <[repo URL](https://github.com/dinajasmine/s2-team-mealmate.git)> && cd s1-team-mealmate
+2. npm install
+3. Create .env.local with the VITE_FIREBASE_* keys (from the group chat, never on GitHub)
+4. npm run dev
 
-All shop names, menu items, descriptions and prices used in my vendor data were created by me.
+## Test accounts (for the demo; passwords shared privately)
+| Role    | Email                   |
+|---------|-------------------------|
+| Admin   | admin@test.com          |
+| Vendor  | vendor-2416464@test.com |
+| Student | student@test.com        |
 
-## Other Vendors
-The other sample vendors, Kafe Mahallah Aminah and Kafe Mahallah Halimah, and their menu data were also created by me. No classmates' shop data was copied.
+## Tech
+React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox)
 
-## Personal Feature
-**Dietary/Menu-Tag Filtering**
-Users can filter menu items based on tags such as Heavy Food, Light Food, Beverage, Refreshing, Rice, Noodles and Bread. The selected tags are managed using React Router's `useSearchParams()`.
+## Releases
+- v1.0 (13 Dec): every shop + every feature (screen, data, rule)
+- v1.1 (27 Dec): installable, every feature works offline
 
-## Technologies Used
-- React
-- Vite
-- JavaScript
-- React Router DOM
-- CSS
-- Browser Local Storage
+## AI use
+See AI_USAGE.md (each member logs their own entries under their matric).
 
-## How to Run
-1. Clone the repository.
-2. Install the dependencies:
-
-   `npm install`
-
-3. Start the development server:
-
-   `npm run dev`
-
-4. Open the local URL displayed in the terminal.
+<!-- Rules: every member's matric must be in the Members table (the status check reads it).
+     Matric numbers and test emails only: no names, phone numbers, real emails or passwords. -->
