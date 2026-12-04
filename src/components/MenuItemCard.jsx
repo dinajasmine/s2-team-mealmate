@@ -6,7 +6,15 @@ function MenuItemCard({ item }) {
   return (
     <article className="card menu-card">
       <div className="thumb" aria-hidden="true">
-        {item.name.charAt(0)}
+        {item.photoUrl ? (
+          <img
+            src={item.photoUrl}
+            alt={item.name}
+            className="menu-photo"
+          />
+        ) : (
+          item.name.charAt(0)
+        )}
       </div>
 
       <h3>{item.name}</h3>

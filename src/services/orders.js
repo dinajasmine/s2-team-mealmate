@@ -1,7 +1,9 @@
-import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc, deleteDoc } 
+import { collection, doc, onSnapshot, query, where, updateDoc, serverTimestamp, writeBatch, deleteDoc } 
   from 'firebase/firestore'
 import { db } from '../firebase.js'
 
+// Available order statuses
+export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
  
 // One order per vendor in the cart, all in a single batch.
 export async function placeOrders(user, cart, details) {
@@ -24,11 +26,13 @@ export async function placeOrders(user, cart, details) {
       total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
       status: 'Received',
       createdAt: serverTimestamp(),
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,   // Identify which vendor owns this order
     })
   }
   await batch.commit()
 }
  
+// Listen to this student's orders
 export function subscribeToMyOrders(uid, onData, onError) {
   // TODO 3: const q = query(collection(db, 'orders'), where(...))  only this student's orders
   // Hint: the field is 'studentUid' and it must equal uid.
@@ -55,3 +59,14 @@ export function cancelOrder(orderId) {
   // Hint: the same doc(db, 'orders', orderId) as changePickupTime
   return deleteDoc(doc(db, 'orders', orderId))
 }
+
+// Listen to orders belonging to a vendor
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
+  return onSnapshot(q, (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))), 
+onError)
+}
+ 
+// Change order status
+export const updateOrderStatus = (orderId, status) => updateDoc(doc(db, 'orders', 
+orderId), { status })

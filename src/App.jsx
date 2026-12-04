@@ -1,14 +1,10 @@
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Outlet
-} from 'react-router'
+import { BrowserRouter, Routes, Route, Outlet,} from 'react-router'
 
 import CartProvider from './context/CartProvider.jsx'
 import useVendors from './hooks/useVendors.js'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import RoleRoute from './components/RoleRoute.jsx'
 
 import Layout from './pages/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -19,15 +15,15 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
+import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
+import AdminPage from './pages/AdminPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
 
-
-// Get vendor data and share it with the pages
+// Get vendor data and share it with the pages.
 function AppLayout() {
   const vendorData = useVendors()
 
-  return (
-    <Outlet context={vendorData} />
-  )
+  return <Outlet context={vendorData} />
 }
 
 function App() {
@@ -48,6 +44,24 @@ function App() {
                 <Route element={<ProtectedRoute />}>
                   <Route path="cart" element={<CartPage />} />
                   <Route path="orders" element={<OrdersPage />} />
+
+                  {/* Student-only page */}
+                  <Route element={<RoleRoute roles={['student']} />}>
+                    <Route
+                      path="become-vendor"
+                      element={<BecomeVendorPage />}
+                    />
+                  </Route>
+
+                  {/* Admin-only page */}
+                  <Route element={<RoleRoute roles={['admin']} />}>
+                    <Route path="admin" element={<AdminPage />} />
+                  </Route>
+                </Route>
+
+                {/* Vendor-only Dashboard page */}
+                <Route element={<RoleRoute roles={['vendor']} />}>
+                  <Route path="dashboard" element={<DashboardPage />} />
                 </Route>
 
                 {/* Seed page */}

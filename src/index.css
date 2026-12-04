@@ -60,6 +60,15 @@ body { margin: 0; }
   border-radius: var(--radius); font-size: 1.6rem; font-weight: 700;
   margin-bottom: 0.5rem;
 }
+
+/* Menu photo in MenuItemCard */
+.menu-photo {
+  width: 100%;                    /* fills the thumbnail width */
+  height: 100%;                   /* fills the thumbnail height */
+  object-fit: cover;              /* crops the image neatly without stretching it */
+  border-radius: var(--radius);   /* keeps the rounded corners */
+}
+
 .muted { color: var(--muted); margin: 0.2rem 0; font-size: 0.9rem; }
 .price { font-weight: 700; margin: 0.5rem 0; }
 .status { display: inline-block; margin-top: 0.4rem; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }

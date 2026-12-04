@@ -34,4 +34,10 @@
 - Tool(s): Gemini
 - What I asked for: Help implementing my dietary tag filtering feature using Firestore.
 - What I kept, changed or rejected, and why: Kept the suggested code but adjusted it to match my existing project structure.
-- One thing the AI got wrong and how I fixed it: he AI used the wrong parameter order in subscribeToMenu(), causing a Firebase error. I corrected the parameter order in vendors.js to match useVendor.js.
+- One thing the AI got wrong and how I fixed it: The AI used the wrong parameter order in subscribeToMenu(), causing a Firebase error. I corrected the parameter order in vendors.js to match useVendor.js.
+
+## Week 7
+- Tool(s): Gemini
+- What I asked for: Help implementing user roles, vendor registration and approval, the vendor dashboard, menu management and dietary tags
+- What I kept, changed or rejected, and why: I used the suggested code as a guide and adapted it to my existing CampusEats project structure. I also checked the Firestore rules against the functions used in my React components.
+- One thing the AI got wrong and how I fixed it: The initial menu subscription approach did not match the parameters required by my existing subscribeToMenu() function. I kept subscribeToAllMenu() for the vendor dashboard instead because it retrieves all menu items without requiring dietary filter parameters.
