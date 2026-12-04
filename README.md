@@ -7,6 +7,7 @@ Live: https://s1-team-mealmate.web.app (link after deploy)
 |---------|------------|----------------------|--------------------------|----------------------|---------------------------|
 | 2419290 | Setup lead | D'Jasmine & Co.          | Ratings and review                | feature-ratings      | src/features/ratings      |
 | 2410946 | Member     | Kafe Mahallah Maryam | opening hours & sold out | feature-availability | src/features/availability |
+| 2413486 | Member | Purrfect Cafe | Allergen and halal info | feature-allergens | src/features/allergens |
 
 
 ## Features
@@ -14,6 +15,7 @@ Live: https://s1-team-mealmate.web.app (link after deploy)
 |--------------------------|----------------------------------|----------------|-------------------------------|-----------------------|
 | Rating and reviews | Helps students choose a better shop and vendors improve their shop | /orders and /vendors/:id | reviews/{orderId} with shopId, orderId, studentUid, stars (1 to 5), text, createdA | Cache the shop page and its reviews list so they still show offline
 | Opening hours & sold out | Helps students avoid visiting or ordering from closed stalls or ordering unavailable menu items| /vendor, /shop/:id| vendors/{vendorId} (openHours, isOpen), vendors/{vendorId}/menu/{itemId} (available)| Stale-While-Revalidate
+| Allergen and halal info | Helps students with allergies or halal needs see which dishes are safe or suitable, and lets vendors label their menu | /shop/:id (badges and allergen filter), /vendor (edit labels) | vendors/{vendorId}/menu/{itemId} (allergens, halal) | Cache the menu so badges and the allergen filter still work offline
 
 ## Run it
 1. git clone <[repo URL](https://github.com/dinajasmine/s2-team-mealmate.git)> && cd s1-team-mealmate
