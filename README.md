@@ -1,6 +1,6 @@
 # s1-team-mealmate · Section 2 · Group 10
 CampusEats for IIUM: one app, every member's shop.
-Live: https://s1-team-mealmate.web.app 
+Live: https://s1-team-mealmate.web.app (link after deploy)
 
 ## Members
 | Matric  | Role       | Shop                 | Feature                  | Branch               | Folder                    |
@@ -11,11 +11,7 @@ Live: https://s1-team-mealmate.web.app
 ## Features
 | Feature                  | Problem it solves (who it helps) | Screen / route | Firestore data                | Offline strategy      |
 |--------------------------|----------------------------------|----------------|-------------------------------|-----------------------|
-| Opening hours & sold out | Students may visit or order from | /vendor        |vendors/{vendorId} (openHours, |Stale-While-Revalidate |
-|                          | stalls that are closed or have   | and            |isOpen), vendors/{vendorId}/   |                       |
-|                          | sold-out items                   | /shop/:id      |menu/{itemId} (available)      |                       |
-|--------------------------|----------------------------------|----------------|-------------------------------|-----------------------|
-|                          |                                  |                |                               |                       |
+| Opening hours & sold out | Helps students avoid visiting or ordering from closed stalls or ordering unavailable menu items| /vendor, /shop/:id| vendors/{vendorId} (openHours, isOpen), vendors/{vendorId}/menu/{itemId} (available)| Stale-While-Revalidate
 
 ## Run it
 1. git clone <[repo URL](https://github.com/dinajasmine/s2-team-mealmate.git)> && cd s1-team-mealmate
@@ -27,7 +23,7 @@ Live: https://s1-team-mealmate.web.app
 | Role    | Email                   |
 |---------|-------------------------|
 | Admin   | admin@test.com          |
-| Vendor  | vendor-2416464@test.com |
+| Vendor  | vendor-mealmate@test.com |
 | Student | student@test.com        |
 
 ## Tech
