@@ -286,5 +286,39 @@
             "tags": ["Heavy Food", "Noodles"]
         }
     ]
+  },
+{
+"id": "2415830-cafe Asma",
+"name": "Asma cafe",
+"location": "Mahallah Asma, IIUM riverside",
+"openHours": "8:00 am - 10:00 pm",
+"isOpen": true,
+"prepMinutes": 12,
+"menu": [
+      {
+        "id": "2415830-m1",
+        "name": "Nasi Lemak Ayam",
+        "description": "Nasi lemak dengan ayam goreng dan sambal",
+        "price": 7.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2415830-m2",
+        "name": "Mee Goreng",
+        "description": "Mee goreng pedas dengan telur",
+        "price": 6,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2415830-m3",
+        "name": "Teh Tarik",
+        "description": "Teh tarik panas",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
   }
 ]
