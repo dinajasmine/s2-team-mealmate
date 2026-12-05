@@ -1,7 +1,15 @@
+// Feature: Availability · owner 2410946
+// Displays sold-out status and disables ordering for unavailable items
+
+
 import useCart from '../hooks/useCart.js'
 
 function MenuItemCard({ item }) {
   const { addToCart } = useCart()
+
+  // Feature: Availability · owner 2410946
+  // Check both fields to support older menu items.
+  const soldOut = item.soldOut === true || item.available === false
 
   return (
     <article className="card menu-card">
@@ -25,12 +33,13 @@ function MenuItemCard({ item }) {
         RM {item.price.toFixed(2)}
       </p>
 
+      {/* Disable ordering when the item is sold out. */}
       <button
         className="btn"
-        disabled={!item.available}
+        disabled={soldOut}
         onClick={() => addToCart(item)}
       >
-        {item.available ? 'Add to cart' : 'Sold out'}
+        {soldOut ? 'Sold out' : 'Add to cart'}
       </button>
     </article>
   )
