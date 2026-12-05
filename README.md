@@ -5,12 +5,14 @@ Live: https://s1-team-mealmate.web.app (link after deploy)
 ## Members
 | Matric  | Role       | Shop                 | Feature                  | Branch               | Folder                    |
 |---------|------------|----------------------|--------------------------|----------------------|---------------------------|
-| 2416464 | Setup lead | Kopi Dahlia          | Ratings                  | feature-ratings      | src/features/ratings      |
+| 2419290 | Setup lead | D'Jasmine & Co.          | Ratings and review                | feature-ratings      | src/features/ratings      |
 | 2410946 | Member     | Kafe Mahallah Maryam | opening hours & sold out | feature-availability | src/features/availability |
+
 
 ## Features
 | Feature                  | Problem it solves (who it helps) | Screen / route | Firestore data                | Offline strategy      |
 |--------------------------|----------------------------------|----------------|-------------------------------|-----------------------|
+| Rating and reviews | Helps students choose a better shop and vendors improve their shop | /orders and /vendors/:id | reviews/{orderId} with shopId, orderId, studentUid, stars (1 to 5), text, createdA | Cache the shop page and its reviews list so they still show offline
 | Opening hours & sold out | Helps students avoid visiting or ordering from closed stalls or ordering unavailable menu items| /vendor, /shop/:id| vendors/{vendorId} (openHours, isOpen), vendors/{vendorId}/menu/{itemId} (available)| Stale-While-Revalidate
 
 ## Run it
