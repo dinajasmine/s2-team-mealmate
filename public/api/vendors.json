@@ -286,5 +286,43 @@
             "tags": ["Heavy Food", "Noodles"]
         }
     ]
+  },
+  {
+    "id": "2413486-purrfect-cafe",
+    "ownerUid": "uBkhnXIOajW5wustJQ7Z7nMMWza2",
+    "name": "Purrfect Cafe",
+    "location": "Mahallah Halimah, Block B",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+        {
+            "id": "2413486-1",
+            "name": "Lasagna",
+            "description": "Baked lasagna with creamy cheese and meat sauce",
+            "price": 10,
+            "category": "Western",
+            "available": true,
+            "tags": ["Heavy Food"]
+        },
+        {
+            "id": "2413486-2",
+            "name": "Spaghetti Carbonara",
+            "description": "Very creamy carbonara filled with mushrooms and chicken",
+            "price": 6,
+            "category": "Western",
+            "available": true,
+            "tags": ["Heavy Food", "Noodles"]
+        },
+        {
+            "id": "2413486-3",
+            "name": "Chicken Tenders",
+            "description": "Crispy chicken tenders seasoned with various spices",
+            "price": 2.5,
+            "category": "Western",
+            "available": false,
+            "tags": ["Light Food"]
+        }
+    ]
   }
+
 ]
