@@ -105,5 +105,27 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received';
     }
+
+           // ── Feature: Halal & Allergen Labels · owner 2413486 ──
+    match /foodLabels/{itemId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && vendorOwner(request.resource.data.vendorId) == request.auth.uid
+        && request.resource.data.halal is bool
+        && request.resource.data.allergens is list;
+
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.vendorId == resource.data.vendorId
+        && request.resource.data.halal is bool
+        && request.resource.data.allergens is list;
+
+      allow delete: if signedIn()
+        && resource.data.ownerUid == request.auth.uid;
+  
+    }
   }
 }
