@@ -5,6 +5,7 @@ import useVendors from './hooks/useVendors.js'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
+import LabelEditor from './pages/LabelEditor.jsx'
 
 import Layout from './pages/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -69,6 +70,9 @@ function App() {
 
                 {/* Fallback page */}
                 <Route path="*" element={<NotFoundPage />} />
+                
+                {/* Labels page */}
+                <Route path="/labels" element={<LabelEditor />} />
               </Route>
             </Route>
           </Routes>
