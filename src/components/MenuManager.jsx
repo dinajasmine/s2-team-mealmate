@@ -1,6 +1,9 @@
+// Feature: Availability · owner 2410946
+// Allows vendors to mark their menu items as sold out
+
 import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
-import { subscribeToAllMenu, addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
+import { subscribeToAllMenu, addMenuItem, setItemAvailable, setItemSoldOut, deleteMenuItem } from '../services/vendors.js'
 
 const DIETARY_TAGS = [
   'Heavy Food',
@@ -46,8 +49,18 @@ function MenuManager({ vendorId }) {
           <li key={item.id} className="cart-line">
             <p className="cart-name">{item.name} · RM {Number(item.price).toFixed(2)}</p>
             <p>Tags: {(item.tags ?? []).join(', ') || 'No tags'}</p>
-            <label><input type="checkbox" checked={item.available !== false}
-              onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)} /> Available</label>
+
+            {/* Feature: Availability · owner 2410946 */}
+            {/* Let the vendor mark an item as sold out. */}
+            <label>
+              <input
+                type="checkbox"
+                checked={item.soldOut === true || item.available === false}
+                onChange={(e) => setItemSoldOut(vendorId, item.id, e.target.checked)}
+              />
+              Sold out
+            </label>
+
             <button type="button" className="link danger" onClick={() => deleteMenuItem(vendorId, item.id)}>Delete</button>
           </li>
         ))}

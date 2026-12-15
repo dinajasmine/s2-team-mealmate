@@ -1,3 +1,6 @@
+// Feature: Availability · owner 2410946
+// Provides Firestore functions for updating opening hours and sold-out status
+
 import { collection, doc, onSnapshot, writeBatch, query, where, addDoc, setDoc, updateDoc,
    deleteDoc, serverTimestamp } from 'firebase/firestore'
 import { db } from '../firebase.js'
@@ -93,6 +96,11 @@ export async function approveVendor(vendor) {
 // Update whether a vendor's shop is open
 export const setVendorOpen = (vendorId, isOpen) => updateDoc(doc(db, 'vendors', 
 vendorId), { isOpen })
+
+// Feature: Availability · owner 2410946
+// Update the vendor's opening hours
+export const setVendorOpenHours = (vendorId, openHours) =>
+  updateDoc(doc(db, 'vendors', vendorId), { openHours })
  
 // Add a new menu item
 export async function addMenuItem(vendorId, item) {
@@ -103,6 +111,14 @@ export async function addMenuItem(vendorId, item) {
 // Update menu item availability
 export const setItemAvailable = (vendorId, itemId, available) =>
   updateDoc(doc(db, 'vendors', vendorId, 'menu', itemId), { available })
+
+// Feature: Availability · owner 2410946
+// Update whether a menu item is sold out.
+export const setItemSoldOut = (vendorId, itemId, soldOut) =>
+  updateDoc(doc(db, 'vendors', vendorId, 'menu', itemId), {
+    soldOut,
+    available: !soldOut,
+  })
 
 // Delete a menu item
 export const deleteMenuItem = (vendorId, itemId) => deleteDoc(doc(db, 'vendors', 

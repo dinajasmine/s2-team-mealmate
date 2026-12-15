@@ -1,3 +1,6 @@
+// Feature: Availability · owner 2410946
+// Documents existing vendor-owner permissions for availability updates
+
 rules_version = '2';
 
 service cloud.firestore {
@@ -42,6 +45,8 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ── Feature: Availability · owner 2410946 ──
+    // Existing owner permissions cover opening hours and sold-out updates
     match /vendors/{vendorId} {
       allow read: if resource.data.approved == true
         || isAdmin()
