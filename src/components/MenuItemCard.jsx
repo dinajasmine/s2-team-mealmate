@@ -1,7 +1,10 @@
 import useCart from '../hooks/useCart.js'
+import FoodLabels from '../components/FoodLabels.jsx'      // added by 2413486
+import { useFoodLabel } from '../services/foodLabels.js'
 
 function MenuItemCard({ item }) {
   const { addToCart } = useCart()
+   const label = useFoodLabel(item.id)
 
   return (
     <article className="card menu-card">
@@ -20,6 +23,8 @@ function MenuItemCard({ item }) {
       <h3>{item.name}</h3>
 
       <p className="muted">{item.description}</p>
+
+       <FoodLabels label={label} />
 
       <p className="price">
         RM {item.price.toFixed(2)}
