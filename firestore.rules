@@ -45,6 +45,15 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // -- Queue estimator · owner 2415830 --
+    function queueFieldsOk() {
+      let d = request.resource.data;
+      return (!('prepMinutes' in d)
+          || (d.prepMinutes is int && d.prepMinutes >= 1 && d.prepMinutes <= 120))
+        && (!('queueLength' in d)
+          || (d.queueLength is int && d.queueLength >= 0 && d.queueLength <= 100));
+    }
+
     // ── Feature: Availability · owner 2410946 ──
     // Existing owner permissions cover opening hours and sold-out updates
     match /vendors/{vendorId} {
@@ -59,13 +68,14 @@ service cloud.firestore {
           && request.resource.data.approved == false
         );
 
-      allow update: if isAdmin()
+            allow update: if (isAdmin()
         || (
           signedIn()
           && resource.data.ownerUid == request.auth.uid
           && request.resource.data.approved == resource.data.approved
           && request.resource.data.ownerUid == resource.data.ownerUid
-        );
+        ))
+        && queueFieldsOk();
 
       allow delete: if isAdmin();
 

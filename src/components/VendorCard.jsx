@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import QueueBadge from '../features/estimator/QueueBadge.jsx'
 
 function VendorCard({ vendor }) {
   return (
@@ -19,6 +20,7 @@ function VendorCard({ vendor }) {
           Open: {vendor.openHours}
         </p>
 
+        <QueueBadge vendor={vendor} />
         <span className={vendor.isOpen ? 'status open' : 'status closed'}>
           {vendor.isOpen ? 'Open now' : 'Closed'}
         </span>

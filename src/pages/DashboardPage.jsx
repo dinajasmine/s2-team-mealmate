@@ -9,6 +9,7 @@ import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
 import { Loading } from '../components/Status.jsx'
 import OpeningHoursEditor from '../features/availability/OpeningHoursEditor.jsx'
+import QueueSettings from '../features/estimator/QueueSettings.jsx'
 
 function DashboardPage() {
   const { user } = useAuth()
@@ -46,9 +47,13 @@ function DashboardPage() {
       {/* Allow the vendor to edit shop opening hours. */}
       <OpeningHoursEditor vendor={vendor} />
 
+      {/* Feature: Queue estimator · owner 2415830 */}
+      <QueueSettings vendor={vendor} ownerUid={user.uid} />
+
       <VendorOrders ownerUid={user.uid} />
 
       {/* Allow the vendor to manage menu items. */}
+      <QueueBadge vendor={vendor} />
       <MenuManager vendorId={vendor.id} />
     </section>
   )
