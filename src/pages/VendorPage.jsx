@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import QueueBadge from '../features/estimator/QueueBadge.jsx'
  
 function VendorPage() {
   const { id } = useParams()
@@ -21,9 +22,10 @@ function VendorPage() {
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <QueueBadge vendor={vendor} />
       <MenuList items={items} selectedTags={selectedTags} setSelectedTags={setSelectedTags} />
     </section>
   )
 }
- 
+
 export default VendorPage
